@@ -1,0 +1,32 @@
+{
+ "name": "JP's Tree Service Sim",
+ "short_name": "JP's Trees",
+ "description": "Run your own tree company! Pick a job, climb or work the ground, cut the tree without hitting the house, then haul it off and get paid. Spend cash on gear, trucks, crew and your shop. Between jobs, explore town, buy businesses, farm, plow snow and race. Rivals will mess with you, so fight back. Solo or up to 3 friends. Free in your browser.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#a9d6e5",
+ "theme_color": "#1f5c36",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-full.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
