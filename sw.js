@@ -1,5 +1,5 @@
 /* Keeps a copy so the game opens without internet. It always tries for the newest version first. */
-const C='jptree-c4389904a4',F=['./','manifest.webmanifest','icon-64.png','icon-192.png','icon-512.png','icon-full.png','icon-180.png','icon.json'];
+const C='jptree-f79934de72',F=['./','manifest.webmanifest','icon-64.png','icon-192.png','icon-512.png','icon-full.png','icon-180.png','icon.json'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)).catch(()=>{}))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('jptree-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\.mp4$/.test(u.pathname))return;e.respondWith((async()=>{if(!u.search&&/\/icon-\w+\.png$/.test(u.pathname)){const m=await(await caches.open('jpicon')).match(e.request);if(m)return m}const c=await caches.open(C),nav=e.request.mode==='navigate';try{const r=await Promise.race([fetch(e.request,nav?{cache:'no-cache'}:{}),new Promise((_,x)=>setTimeout(()=>x(1),nav?9000:15000))]);if(r.ok)c.put(nav?'./':e.request,r.clone()).catch(()=>{});return r}catch(x){return(await c.match(nav?'./':e.request,{ignoreSearch:true}))||fetch(e.request)}})())});
